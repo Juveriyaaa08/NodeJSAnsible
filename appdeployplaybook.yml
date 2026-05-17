@@ -1,0 +1,16 @@
+---
+- name: Deploy Apache Application
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Ensure Apache configuration is enabled
+      file:
+        src: /etc/apache2/sites-available/custom_apache.conf
+        dest: /etc/apache2/sites-enabled/custom_apache.conf
+        state: link
+
+    - name: Restart Apache service to clean state
+      systemd:
+        name: apache2
+        state: restarted

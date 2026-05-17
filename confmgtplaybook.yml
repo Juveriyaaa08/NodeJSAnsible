@@ -1,0 +1,25 @@
+---
+- name: Apache Configuration Management
+  hosts: localhost
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      apt:
+        name: apache2
+        state: present
+        update_cache: yes
+
+    - name: Copy custom Apache configuration file
+      copy:
+        src: custom_apache.conf
+        dest: /etc/apache2/sites-available/custom_apache.conf
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Reload Apache to apply changes
+      systemd:
+        name: apache2
+        state: restarted
+        enabled: yes
